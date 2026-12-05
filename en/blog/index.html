@@ -12,7 +12,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261108" />
     <link rel="alternate" type="application/rss+xml" title="郑江涛 · 自留地" href="/rss.xml" />
     <meta property="og:image" content="https://zhengjiangtao.cn/logo-512.png" />
-    <script type="module" crossorigin src="/assets/index-BehSVCEP.js"></script>
+    <script type="module" crossorigin src="/assets/index-hQVKVir_.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-B1Qr5KpZ.css">
   <link rel="canonical" href="https://zhengjiangtao.cn/en/blog/" />
 <link rel="alternate" hreflang="zh-CN" href="https://zhengjiangtao.cn/blog/" />
@@ -32,7 +32,7 @@
 <meta name="twitter:description" content="Engineering notes and essays on AI applications, self-hosted services, language learning, and typographic experiments." />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Writing","url":"https://zhengjiangtao.cn/en/blog/","description":"Engineering notes and essays on AI applications, self-hosted services, language learning, and typographic experiments.","inLanguage":"en","hasPart":[{"@type":"BlogPosting","headline":"让模型可以随时被换掉","url":"https://zhengjiangtao.cn/blog/2026-11-06-model-abstraction/","datePublished":"2026-11-06"},{"@type":"BlogPosting","headline":"自己写一个投屏系统：为什么我没用现成协议","url":"https://zhengjiangtao.cn/blog/2026-11-05-self-made-cast/","datePublished":"2026-11-05"},{"@type":"BlogPosting","headline":"主站重做：从「玩具站」到「自留地」","url":"https://zhengjiangtao.cn/blog/2026-11-04-redesign/","datePublished":"2026-11-04"},{"@type":"BlogPosting","headline":"把个人站做成一份报纸","url":"https://zhengjiangtao.cn/blog/2026-11-02-newspaper-site/","datePublished":"2026-11-02"},{"@type":"BlogPosting","headline":"教外国人学中文：一个四周的开口计划","url":"https://zhengjiangtao.cn/blog/2026-10-20-chinese-in-four-weeks/","datePublished":"2026-10-20"},{"@type":"BlogPosting","headline":"多语学习的笨办法：把输入变简单","url":"https://zhengjiangtao.cn/blog/2026-09-28-language-learning-dull-method/","datePublished":"2026-09-28"}]}</script>
 <style id="prerender-style">.prerender{max-width:780px;margin:0 auto;min-height:100vh;min-height:100svh;padding:26px 20px 10px}
-.js .prerender{position:fixed;inset:0;overflow:auto;z-index:60;background:var(--paper,#f6f2e8);overscroll-behavior:contain}
+.js .prerender{display:none}
 .prerender{font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans","Noto Sans KR","Microsoft YaHei",sans-serif;color:#17140f;background:#faf8f5}
 .prerender a{color:#9c1f16;text-decoration:none}
 .prerender a:hover{text-decoration:underline}
@@ -54,7 +54,6 @@
 .prerender .foot{margin-top:44px;border-top:1px solid #d9d1bf;padding-top:12px;font-size:13px;color:#6d6557}
 @media (prefers-color-scheme:dark){
 .prerender{background:#17150f;color:#f2ede2}
-.js .prerender{background:#17150f}
 .prerender .nav .brand{color:#f2ede2}
 .prerender p,.prerender li,.prerender .deck{color:#cfc7b8}
 .prerender a{color:#e0603f}
@@ -62,10 +61,35 @@
 .prerender ul.cards>li{border-color:#332e26}
 .prerender ul.cards p{color:#b6ae9e}
 .prerender pre{background:#241f18;border-color:#3a342b}
-}</style>
+}
+
+.boot-gate{display:none}
+.js .boot-gate{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#faf8f5;color:#17140f}
+.boot-fan{width:96px;height:96px}
+.boot-blades{transform-origin:230px 230px;animation:boot-spin 2.6s linear infinite}
+.boot-fan path{fill:none;stroke:#3a342b;stroke-width:44;stroke-linecap:round;stroke-linejoin:round}
+.boot-hint{font:15px/1.6 Georgia,'Songti SC',serif;letter-spacing:.16em;color:#4a4438;margin:0}
+.boot-hint span{color:#9c1f16;font-weight:700}
+.boot-dots::after{content:'';animation:boot-dots 1.4s steps(4) infinite}
+@keyframes boot-spin{to{transform:rotate(360deg)}}
+@keyframes boot-dots{0%{content:''}25%{content:'·'}50%{content:'··'}75%{content:'···'}}
+@media (prefers-color-scheme:dark){
+.js .boot-gate{background:#17150f;color:#f2ede2}
+.boot-fan path{stroke:#cfc7b8}
+.boot-hint{color:#cfc7b8}
+.boot-hint span{color:#e0603f}
+}
+@media (prefers-reduced-motion:reduce){.boot-blades{animation:none}.boot-dots::after{content:'···';animation:none}}</style>
 </head>
   <body>
-    <div id="app"><div class="prerender" data-prerender><nav class="nav"><a class="brand" href="/en">江涛の个人小站</a><a href="/en/">Front</a><a href="/en/blog/">Writing</a><a href="/en/projects/">Projects</a><a href="/en/lab/">Lab</a><a href="/en/welfare/">Community</a><a href="/en/about/">About</a></nav><main>
+    <div id="app"><div class="boot-gate" role="status" aria-live="polite" aria-label="正在展卷">
+<svg class="boot-fan" viewBox="0 0 460 460" aria-hidden="true"><g class="boot-blades">
+<g transform="rotate(-90 230 230)"><path d="M230 230 L230 100"/><path d="M230 100 L305 78"/><path d="M230 130 L280 118"/></g>
+<g transform="rotate(30 230 230)"><path d="M230 230 L230 100"/><path d="M230 100 L305 78"/><path d="M230 130 L280 118"/></g>
+<g transform="rotate(150 230 230)"><path d="M230 230 L230 100"/><path d="M230 100 L305 78"/><path d="M230 130 L280 118"/></g>
+</g></svg>
+<p class="boot-hint"><span>正</span>在展卷<span class="boot-dots"></span></p>
+</div><div class="prerender" data-prerender><nav class="nav"><a class="brand" href="/en">江涛の个人小站</a><a href="/en/">Front</a><a href="/en/blog/">Writing</a><a href="/en/projects/">Projects</a><a href="/en/lab/">Lab</a><a href="/en/welfare/">Community</a><a href="/en/about/">About</a></nav><main>
 <h1>Writing</h1>
 <p class="deck">No hot takes. Only what I can reproduce.</p>
 <ul class="cards"><li><time class="meta" datetime="2026-11-06">2026-11-06</time> · <a href="/en/blog/2026-11-06-model-abstraction/">Making your model replaceable</a><p>Upstreams ship new versions and retire old ones all the time. Put model names behind a thin layer of abstraction, and swapping a provider becomes a one-line change.</p></li><li><time class="meta" datetime="2026-11-05">2026-11-05</time> · <a href="/en/blog/2026-11-05-self-made-cast/">Writing my own screen-casting system: why I skipped the standard protocols</a><p>Vendor casting wants a subscription, Miracast is a lottery, DLNA only casts streams. So I spent two weeks building one: capture, encode, push, decode. Notes on protocol design, latency, and where it hurts.</p></li><li><time class="meta" datetime="2026-11-04">2026-11-04</time> · <a href="/en/blog/2026-11-04-redesign/">Rebuilding the site: from toy to a place of my own</a><p>The old site was a pile of parallel routes behind a gate, and none of them answered \&quot;what are you doing now\&quot;. This time I rebuilt it as a blog.</p></li><li><time class="meta" datetime="2026-11-02">2026-11-02</time> · <a href="/en/blog/2026-11-02-newspaper-site/">Building a personal site like a newspaper</a><p>Static files, newspaper typography, four languages — the trade-offs behind this rebuild, and why it ended up with almost no framework.</p></li><li><time class="meta" datetime="2026-10-20">2026-10-20</time> · <a href="/en/blog/2026-10-20-chinese-in-four-weeks/">Teaching Chinese to foreigners: a four-week plan to start speaking</a><p>Pinyin, tones, radicals, situational dialogue — how far four weeks can get you, for learners and for people teaching others.</p></li><li><time class="meta" datetime="2026-09-28">2026-09-28</time> · <a href="/en/blog/2026-09-28-language-learning-dull-method/">A dumb method for learning languages: make the input simple</a><p>When you study two or three languages at once, hard material is what kills you. My approach: keep input just barely understandable, and let repetition do the rest.</p></li></ul>

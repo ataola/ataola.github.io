@@ -12,7 +12,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261108" />
     <link rel="alternate" type="application/rss+xml" title="郑江涛 · 自留地" href="/rss.xml" />
     <meta property="og:image" content="https://zhengjiangtao.cn/logo-512.png" />
-    <script type="module" crossorigin src="/assets/index-BehSVCEP.js"></script>
+    <script type="module" crossorigin src="/assets/index-hQVKVir_.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-B1Qr5KpZ.css">
   <link rel="canonical" href="https://zhengjiangtao.cn/ja/lab/wooden-fish/" />
 <meta name="robots" content="noindex, follow" />
@@ -26,7 +26,7 @@
 <meta name="twitter:title" content="ラボ · 江涛の个人小站" />
 <meta name="twitter:description" content="旧サイトの余録。" />
 <style id="prerender-style">.prerender{max-width:780px;margin:0 auto;min-height:100vh;min-height:100svh;padding:26px 20px 10px}
-.js .prerender{position:fixed;inset:0;overflow:auto;z-index:60;background:var(--paper,#f6f2e8);overscroll-behavior:contain}
+.js .prerender{display:none}
 .prerender{font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans","Noto Sans KR","Microsoft YaHei",sans-serif;color:#17140f;background:#faf8f5}
 .prerender a{color:#9c1f16;text-decoration:none}
 .prerender a:hover{text-decoration:underline}
@@ -48,7 +48,6 @@
 .prerender .foot{margin-top:44px;border-top:1px solid #d9d1bf;padding-top:12px;font-size:13px;color:#6d6557}
 @media (prefers-color-scheme:dark){
 .prerender{background:#17150f;color:#f2ede2}
-.js .prerender{background:#17150f}
 .prerender .nav .brand{color:#f2ede2}
 .prerender p,.prerender li,.prerender .deck{color:#cfc7b8}
 .prerender a{color:#e0603f}
@@ -56,9 +55,34 @@
 .prerender ul.cards>li{border-color:#332e26}
 .prerender ul.cards p{color:#b6ae9e}
 .prerender pre{background:#241f18;border-color:#3a342b}
-}</style>
+}
+
+.boot-gate{display:none}
+.js .boot-gate{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#faf8f5;color:#17140f}
+.boot-fan{width:96px;height:96px}
+.boot-blades{transform-origin:230px 230px;animation:boot-spin 2.6s linear infinite}
+.boot-fan path{fill:none;stroke:#3a342b;stroke-width:44;stroke-linecap:round;stroke-linejoin:round}
+.boot-hint{font:15px/1.6 Georgia,'Songti SC',serif;letter-spacing:.16em;color:#4a4438;margin:0}
+.boot-hint span{color:#9c1f16;font-weight:700}
+.boot-dots::after{content:'';animation:boot-dots 1.4s steps(4) infinite}
+@keyframes boot-spin{to{transform:rotate(360deg)}}
+@keyframes boot-dots{0%{content:''}25%{content:'·'}50%{content:'··'}75%{content:'···'}}
+@media (prefers-color-scheme:dark){
+.js .boot-gate{background:#17150f;color:#f2ede2}
+.boot-fan path{stroke:#cfc7b8}
+.boot-hint{color:#cfc7b8}
+.boot-hint span{color:#e0603f}
+}
+@media (prefers-reduced-motion:reduce){.boot-blades{animation:none}.boot-dots::after{content:'···';animation:none}}</style>
 </head>
   <body>
-    <div id="app"><div class="prerender" data-prerender></div></div>
+    <div id="app"><div class="boot-gate" role="status" aria-live="polite" aria-label="正在展卷">
+<svg class="boot-fan" viewBox="0 0 460 460" aria-hidden="true"><g class="boot-blades">
+<g transform="rotate(-90 230 230)"><path d="M230 230 L230 100"/><path d="M230 100 L305 78"/><path d="M230 130 L280 118"/></g>
+<g transform="rotate(30 230 230)"><path d="M230 230 L230 100"/><path d="M230 100 L305 78"/><path d="M230 130 L280 118"/></g>
+<g transform="rotate(150 230 230)"><path d="M230 230 L230 100"/><path d="M230 100 L305 78"/><path d="M230 130 L280 118"/></g>
+</g></svg>
+<p class="boot-hint"><span>正</span>在展卷<span class="boot-dots"></span></p>
+</div><div class="prerender" data-prerender></div></div>
   </body>
 </html>
