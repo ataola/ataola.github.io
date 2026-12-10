@@ -1,4 +1,4 @@
-import{H as i}from"./index-hQVKVir_.js";import{i as b}from"./scope-DCVDpFqO.js";const w=`---
+import{H as i}from"./index-BxvJ_Vc6.js";import{i as b}from"./scope-DCVDpFqO.js";const w=`---
 title: 多语学习的笨办法：把输入变简单
 date: 2026-09-28
 summary: 同时学两三门语言时，最容易死在「材料太难」。我的做法是把输入降到刚好能懂，剩下的交给重复。
@@ -133,7 +133,7 @@ reviewed: 2026-11-08
 四周之后，正常进度是：能读简单招牌、能点菜、能做自我介绍、能听懂慢速对话的一半。这已经够用了，剩下的靠时间泡。
 
 > 给想教别人的朋友一句话：**别纠正每一个错误**。一次只盯一个问题，其它的先放过。语言是习惯，不是知识。
-`,v=`---
+`,A=`---
 title: 把个人站做成一份报纸
 date: 2026-11-02
 summary: 静态站、报纸排版、四种语言——这次重做时做的几个取舍，以及为什么最后几乎没用什么框架。
@@ -263,7 +263,7 @@ reviewed: 2026-11-08
 地图页依赖百度地图 AK，暂时下线；实验室里标了「暂不可用」，等哪天想起来再补。
 
 写作流也在试：文章直接写在 \`src/content/posts/*.md\`，frontmatter 只有 \`title / date / summary / tags\`。够用。
-`,A=`---
+`,I=`---
 title: 自己写一个投屏系统：为什么我没用现成协议
 date: 2026-11-05
 summary: 厂商投屏要会员、Miracast 玄学、DLNA 只能投流。最后花了两周自己写了一套：抓屏编码推流，投影仪收流解码。记一下协议怎么定、延迟怎么压、坑都在哪。
@@ -358,7 +358,7 @@ e6 d9 b8 4b 8e 8f 8d 29   ← 不是明文
 这套东西现在日常在用：手机点一下就连，投影仪顶上显示帧率、码率、分辨率，卡的时候一眼能看出是哪一段的问题。
 
 自己写的好处不是性能，而是**每一层都看得见**——出问题能定位到帧、到包、到编码器参数，而不是对着一个黑盒猜。
-`,M=`---
+`,v=`---
 title: 让模型可以随时被换掉
 date: 2026-11-06
 summary: 上游发新版本、下线旧版本是常态。把所有模型名收进一层薄薄的抽象，换供应商就和改一行配置一样轻。
@@ -425,4 +425,101 @@ chat-model     long-context-model     fast-model
 ## 一句话
 
 把模型当基础设施，而不是当依赖。基础设施的第一属性是可替换——换的时候不应该惊动业务。
-`,P=Object.assign({"../content/posts/2026-09-28-language-learning-dull-method.md":w,"../content/posts/2026-10-20-chinese-in-four-weeks.md":k,"../content/posts/2026-11-02-newspaper-site.md":v,"../content/posts/2026-11-04-redesign.md":j,"../content/posts/2026-11-05-self-made-cast.md":A,"../content/posts/2026-11-06-model-abstraction.md":M}),E=P;function T(e){const t=e.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);if(!t)return{data:{},body:e};const n={};for(const s of t[1].split(/\r?\n/)){const l=s.indexOf(":");l<0||(n[s.slice(0,l).trim()]=s.slice(l+1).trim().replace(/^["']|["']$/g,""))}return{data:n,body:t[2]}}const y=Object.entries(E).map(([e,t])=>{const{data:n,body:s}=T(t),l=e.split("/").pop().replace(/\.md$/,""),m=s.replace(/[#>*`\-|\s]/g,"").length;return{slug:l,title:n.title||l,date:n.date||"1970-01-01",summary:n.summary||"",tags:(n.tags||"").split(",").map(p=>p.trim()).filter(Boolean),draft:n.draft==="true",scope:n.scope==="public"?"public":"internal",i18n:{en:{title:n.title_en,summary:n.summary_en},ja:{title:n.title_ja,summary:n.summary_ja},ko:{title:n.title_ko,summary:n.summary_ko}},minutes:Math.max(1,Math.round(m/350)),body:s}}).filter(e=>!e.draft&&(e.scope==="public"||b)).sort((e,t)=>e.date<t.date?1:-1),_=y.map(({body:e,...t})=>t);function x(e){return y.find(t=>t.slug===e)}function O(e){const t=_.findIndex(n=>n.slug===e);return{prev:_[t+1],next:_[t-1]}}function R(e){const[t,n,s]=e.split("-");return`${t} 年 ${Number(n)} 月 ${Number(s)} 日`}let g=null;async function I(){const[{default:e},t]=await Promise.all([i(()=>import("./index-3uSonpzy.js"),[]),Promise.all([i(()=>import("./core-CtK-02SP.js"),[]),i(()=>import("./javascript-DUNaicwC.js"),[]),i(()=>import("./typescript-5pldp2kO.js"),[]),i(()=>import("./bash-I8pq0VWm.js"),[]),i(()=>import("./json-DdsocbVI.js"),[]),i(()=>import("./yaml-drsDnIKT.js"),[]),i(()=>import("./xml-FcirFJJ2.js"),[]),i(()=>import("./nginx-CwEijJ2O.js"),[]),i(()=>import("./dockerfile-Co-AyC30.js"),[])])]),n=t[0].default,s=t.slice(1).map(a=>a.default);["javascript","typescript","bash","json","yaml","xml","nginx","dockerfile"].forEach((a,r)=>n.registerLanguage(a,s[r]));const m=new e({html:!0,linkify:!0,typographer:!0,highlight(a,r){const o=r&&n.getLanguage(r)?r:"bash";return`<pre class="hljs"><code class="language-${o}">${n.highlight(a,{language:o}).value}</code></pre>`}}),p=m.renderer.rules.link_open||((a,r,o,c,u)=>u.renderToken(a,r,o)),h="/".replace(/\/$/,""),f=m.renderer.rules.image||((a,r,o,c,u)=>u.renderToken(a,r,o));return m.renderer.rules.image=(a,r,o,c,u)=>{const d=a[r].attrGet("src")||"";return h&&d.startsWith("/")&&!d.startsWith("//")&&a[r].attrSet("src",`${h}${d}`),f(a,r,o,c,u)},m.renderer.rules.link_open=(a,r,o,c,u)=>{const d=a[r].attrGet("href")||"";return/^https?:\/\//.test(d)&&(a[r].attrSet("target","_blank"),a[r].attrSet("rel","noopener")),p(a,r,o,c,u)},m}async function S(e){return g||(g=await I()),g.render(e)}function V(e,t){const n=t,s=e.i18n?.[n];return{title:s?.title||e.title,summary:s?.summary||e.summary}}export{O as adjacent,R as formatDate,x as getPost,V as localized,_ as metas,y as posts,S as renderMarkdown};
+`,L=`---
+title: 四个 AI 共用一个终端：2813 行 shell 做的编排
+date: 2026-12-11
+summary: 四个 AI CLI 挤在一个终端里，布局、状态、写路权都会先坏掉。我用 2813 行 shell 把它们收在一处，NAS 和笔记本之间接力，不装框架也不用守护进程。
+tags: zjt, shell, 多 Agent
+scope: public
+reviewed: 2026-12-11
+title_en: "Four AI CLIs, one terminal: 2,813 lines of shell"
+summary_en: "Four AI CLIs in one terminal break in three places first: layout, state and write leases. I used 2,813 lines of shell to hold them together across a NAS and a laptop, with no framework and no daemon."
+title_ja: "4つのAI CLI、1つの端末：2813行のshellで作った編成"
+summary_ja: "4つのAI CLIを1つの端末に入れると、レイアウト・状態・書き込み権のどれかが先に壊れる。2813行のshellで、NASとノートPCをまたいでまとめた。フレームワークも常駐プロセスも使っていない。"
+title_ko: "AI CLI 네 개, 터미널 하나: 2813줄 shell로 만든 편성"
+summary_ko: "AI CLI 네 개를 한 터미널에 몰아넣으면 레이아웃, 상태, 쓰기 권한이 먼저 깨진다. 2813줄의 shell로 NAS와 노트북을 오가며 묶었다. 프레임워크도, 상주 프로세스도 없다."
+---
+
+有一次我在 NAS 上开了四个窗口：Claude Code、Codex、opencode、pi。四个都在干活，我不知道它们各自在动哪个目录。
+
+等我发现的时候，两个 agent 已经先后改过同一批文件。冲突一直留到 code review。
+
+那天之后，我把手写的 tmux 布局脚本收拾了一遍，慢慢长成现在这套东西。它叫 zjt，代码在 GitHub 上，两分钟能装完。
+
+下面讲的是它为什么长成这样。
+
+## 一、窗口是最先坏掉的东西
+
+每个 AI 都要独占一个终端窗口。手写布局也能跑，但很脆：换台机器要重写，重启之后顺序全乱，加一个工具又要改一遍脚本。
+
+比布局更难的是信息。四个窗口同时开着，谁接了哪个任务、谁已经跑完、谁卡在等确认，只能靠脑子记。
+
+我把这两件事拆开：布局归配置，状态归文件。
+
+## 二、它只做三件事
+
+它不调度模型，不代理请求，不做界面。对象是你已经装好的那些 CLI。
+
+| 能力 | 做法 | 缺东西时 |
+|---|---|---|
+| 布局 | 窗口、目录、启动命令写进 \`layout.conf\`，一条命令起来 | 没有 tmux 用 screen，再没有就 headless |
+| 状态 | 任务、回执、阻塞写进纯文本，两台机器共用一个 git 事件仓 | 没有 git 就只在本机 |
+| 写路权 | 按 scope 取租约，先到先得，粒度到仓库、页面、表格 | 不取也能干活，只是没人拦 |
+
+路权的 scope 是普通字符串，比如 \`repo:zjt\`、\`page:docs\`。取的时候要带一句原因，释放可以显式做，也可以等它过期。
+
+> 路权是建议性的。它不阻止任何人写文件，只是把冲突从「事后发现」挪到「开工那一刻」；真正的兜底还是 worktree 和文件权限。
+
+## 三、两台机器是怎么接的
+
+同时用 NAS 和笔记本的人，缺的不是同步盘，而是「昨天干到哪」这件事。
+
+\`\`\`
+   家里的 NAS                     笔记本
+   ┌──────────┐   ssh rpc       ┌──────────┐
+   │ zjt peer │ ──────────────▶ │ zjt peer │
+   └────┬─────┘                 └────┬─────┘
+        └───────────┬────────────────┘
+                    ▼
+            ┌───────────────┐
+            │   git 事件仓   │  任务 / 回执 / 阻塞
+            └───────────────┘
+\`\`\`
+
+事件仓就是一个普通 git 仓库，里面只有文本。写一条事件是追加一行，两台机器各推各的，冲突窗口很小；真要冲突，git 会告诉你。
+
+远端调用走 \`ssh\`，不需要额外端口，也不需要常驻服务。离开内网就换 Tailscale，命令不用改。
+
+## 四、为什么是 shell
+
+我试过用 Go 重写一部分，几天后放弃：NAS 上要装工具链、要编译、要升级，比脚本麻烦得多。
+
+shell 的坏处是难写。好处是不挑机器：老 NAS、笔记本、树莓派，拷过去就能跑。
+
+硬上限写在文档里：bash 3.2 加 coreutils。没有守护进程，没有数据库，没有账号。缺 tmux 少布局，缺 git 少跨机，缺 python 少一个摘要子命令——功能降级，入口不挂。
+
+启动实测 \`zjt --version\` 在十毫秒级，一天开几十次没有负担。
+
+## 五、Windows 不建议原生折腾
+
+路径、换行、ssh 密钥，三样都要单独处理。要跑就进 WSL2，文档里有一步步的步骤和踩过的坑。
+
+Release 里那个 \`zjt-serve-windows-amd64.exe\` 是只读网页视图，能在 Windows 上读一个同步好的仓库，不能替代 CLI。这一点我特意写进了每个版本的发布说明，免得被当成「Windows 支持了」。
+
+## 六、不适合谁
+
+想要拖拽编排、模型路由、可视化面板的，这类工具已经很多，不必用这个。
+
+它解决的是另一种问题：你手上已经有几个顺手的 CLI，只想让它们别互相踩。
+
+## 装一下
+
+\`\`\`
+git clone https://github.com/ataola/zjt.git ~/work/zjt
+~/work/zjt/scripts/install.sh
+zjt init --name demo && zjt doctor
+\`\`\`
+
+不装也能看效果：\`zjt serve --demo\` 会起一个只读页面，样例数据都是假的。
+
+要是你也在几个窗口之间来回切，先跑一次 \`doctor\`，看它开了哪些能力。`,P=Object.assign({"../content/posts/2026-09-28-language-learning-dull-method.md":w,"../content/posts/2026-10-20-chinese-in-four-weeks.md":k,"../content/posts/2026-11-02-newspaper-site.md":A,"../content/posts/2026-11-04-redesign.md":j,"../content/posts/2026-11-05-self-made-cast.md":I,"../content/posts/2026-11-06-model-abstraction.md":v,"../content/posts/2026-12-11-zjt-four-ai-one-terminal.md":L}),M=P;function E(e){const t=e.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);if(!t)return{data:{},body:e};const n={};for(const r of t[1].split(/\r?\n/)){const l=r.indexOf(":");l<0||(n[r.slice(0,l).trim()]=r.slice(l+1).trim().replace(/^["']|["']$/g,""))}return{data:n,body:t[2]}}const y=Object.entries(M).map(([e,t])=>{const{data:n,body:r}=E(t),l=e.split("/").pop().replace(/\.md$/,""),m=r.replace(/[#>*`\-|\s]/g,"").length;return{slug:l,title:n.title||l,date:n.date||"1970-01-01",summary:n.summary||"",tags:(n.tags||"").split(",").map(p=>p.trim()).filter(Boolean),draft:n.draft==="true",scope:n.scope==="public"?"public":"internal",i18n:{en:{title:n.title_en,summary:n.summary_en},ja:{title:n.title_ja,summary:n.summary_ja},ko:{title:n.title_ko,summary:n.summary_ko}},minutes:Math.max(1,Math.round(m/350)),body:r}}).filter(e=>!e.draft&&(e.scope==="public"||b)).sort((e,t)=>e.date<t.date?1:-1),_=y.map(({body:e,...t})=>t);function x(e){return y.find(t=>t.slug===e)}function N(e){const t=_.findIndex(n=>n.slug===e);return{prev:_[t+1],next:_[t-1]}}function D(e){const[t,n,r]=e.split("-");return`${t} 年 ${Number(n)} 月 ${Number(r)} 日`}let h=null;async function T(){const[{default:e},t]=await Promise.all([i(()=>import("./index-3uSonpzy.js"),[]),Promise.all([i(()=>import("./core-CtK-02SP.js"),[]),i(()=>import("./javascript-DUNaicwC.js"),[]),i(()=>import("./typescript-5pldp2kO.js"),[]),i(()=>import("./bash-I8pq0VWm.js"),[]),i(()=>import("./json-DdsocbVI.js"),[]),i(()=>import("./yaml-drsDnIKT.js"),[]),i(()=>import("./xml-FcirFJJ2.js"),[]),i(()=>import("./nginx-CwEijJ2O.js"),[]),i(()=>import("./dockerfile-Co-AyC30.js"),[])])]),n=t[0].default,r=t.slice(1).map(a=>a.default);["javascript","typescript","bash","json","yaml","xml","nginx","dockerfile"].forEach((a,s)=>n.registerLanguage(a,r[s]));const m=new e({html:!0,linkify:!0,typographer:!0,highlight(a,s){const o=s&&n.getLanguage(s)?s:"bash";return`<pre class="hljs"><code class="language-${o}">${n.highlight(a,{language:o}).value}</code></pre>`}}),p=m.renderer.rules.link_open||((a,s,o,d,c)=>c.renderToken(a,s,o)),g="/".replace(/\/$/,""),f=m.renderer.rules.image||((a,s,o,d,c)=>c.renderToken(a,s,o));return m.renderer.rules.image=(a,s,o,d,c)=>{const u=a[s].attrGet("src")||"";return g&&u.startsWith("/")&&!u.startsWith("//")&&a[s].attrSet("src",`${g}${u}`),f(a,s,o,d,c)},m.renderer.rules.link_open=(a,s,o,d,c)=>{const u=a[s].attrGet("href")||"";return/^https?:\/\//.test(u)&&(a[s].attrSet("target","_blank"),a[s].attrSet("rel","noopener")),p(a,s,o,d,c)},m}async function O(e){return h||(h=await T()),h.render(e)}function z(e,t){const n=t,r=e.i18n?.[n];return{title:r?.title||e.title,summary:r?.summary||e.summary}}export{N as adjacent,D as formatDate,x as getPost,z as localized,_ as metas,y as posts,O as renderMarkdown};

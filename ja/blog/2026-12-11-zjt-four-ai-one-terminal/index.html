@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <script>document.documentElement.classList.add('js')</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>4つのAI CLI、1つの端末：2813行のshellで作った編成 · 江涛の个人小站</title>
+    <meta name="description" content="4つのAI CLIを1つの端末に入れると、レイアウト・状態・書き込み権のどれかが先に壊れる。2813行のshellで、NASとノートPCをまたいでまとめた。フレームワークも常駐プロセスも使っていない。" />
+    <meta name="theme-color" content="#faf8f5" />
+    <link rel="icon" href="/favicon.ico?v=20261108" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon.png?v=20261108" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261108" />
+    <link rel="alternate" type="application/rss+xml" title="郑江涛 · 自留地" href="/rss.xml" />
+    <meta property="og:image" content="https://zhengjiangtao.cn/logo-512.png" />
+    <script type="module" crossorigin src="/assets/index-BxvJ_Vc6.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-B1Qr5KpZ.css">
+  <link rel="canonical" href="https://zhengjiangtao.cn/blog/2026-12-11-zjt-four-ai-one-terminal/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="4つのAI CLI、1つの端末：2813行のshellで作った編成 · 江涛の个人小站" />
+<meta property="og:description" content="4つのAI CLIを1つの端末に入れると、レイアウト・状態・書き込み権のどれかが先に壊れる。2813行のshellで、NASとノートPCをまたいでまとめた。フレームワークも常駐プロセスも使っていない。" />
+<meta property="og:url" content="https://zhengjiangtao.cn/blog/2026-12-11-zjt-four-ai-one-terminal/" />
+<meta property="og:site_name" content="江涛の个人小站" />
+<meta property="og:locale" content="ja" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="4つのAI CLI、1つの端末：2813行のshellで作った編成 · 江涛の个人小站" />
+<meta name="twitter:description" content="4つのAI CLIを1つの端末に入れると、レイアウト・状態・書き込み権のどれかが先に壊れる。2813行のshellで、NASとノートPCをまたいでまとめた。フレームワークも常駐プロセスも使っていない。" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://zhengjiangtao.cn/"},{"@type":"ListItem","position":2,"name":"文章","item":"https://zhengjiangtao.cn/blog/"},{"@type":"ListItem","position":3,"name":"四个 AI 共用一个终端：2813 行 shell 做的编排","item":"https://zhengjiangtao.cn/blog/2026-12-11-zjt-four-ai-one-terminal/"}]}</script>
+<style id="prerender-style">.prerender{max-width:780px;margin:0 auto;min-height:100vh;min-height:100svh;padding:26px 20px 10px}
+.js .prerender{display:none}
+.prerender{font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans","Noto Sans KR","Microsoft YaHei",sans-serif;color:#17140f;background:#faf8f5}
+.prerender a{color:#9c1f16;text-decoration:none}
+.prerender a:hover{text-decoration:underline}
+.prerender .nav{display:flex;flex-wrap:wrap;gap:6px 16px;border-bottom:1px solid #d9d1bf;padding-bottom:10px;margin-bottom:26px;font-size:14px;letter-spacing:.04em}
+.prerender .nav .brand{font-weight:700;color:#17140f}
+.prerender h1{font-size:28px;line-height:1.35;margin:.4em 0 .5em;font-weight:700}
+.prerender h2{font-size:20px;margin:1.8em 0 .5em}
+.prerender h3{font-size:16px;margin:1.2em 0 .3em}
+.prerender p,.prerender li{color:#3a342b}
+.prerender .meta{color:#6d6557;font-size:14px}
+.prerender .deck{font-size:17px;color:#4a4438}
+.prerender ul.cards{list-style:none;padding:0;margin:0}
+.prerender ul.cards>li{padding:10px 0;border-bottom:1px solid #e6dfd1}
+.prerender ul.cards>li:last-child{border-bottom:0}
+.prerender ul.cards p{margin:.2em 0 0;font-size:14.5px;color:#5c5548}
+.prerender pre{background:#f0ece3;border:1px solid #e0d9c9;padding:12px;overflow:auto;font-size:13.5px;line-height:1.6}
+.prerender code{font-size:.92em}
+.prerender img{max-width:100%;height:auto}
+.prerender .foot{margin-top:44px;border-top:1px solid #d9d1bf;padding-top:12px;font-size:13px;color:#6d6557}
+@media (prefers-color-scheme:dark){
+.prerender{background:#17150f;color:#f2ede2}
+.prerender .nav .brand{color:#f2ede2}
+.prerender p,.prerender li,.prerender .deck{color:#cfc7b8}
+.prerender a{color:#e0603f}
+.prerender .nav,.prerender .foot,.prerender ul.cards>li{border-color:#3a342b}
+.prerender ul.cards>li{border-color:#332e26}
+.prerender ul.cards p{color:#b6ae9e}
+.prerender pre{background:#241f18;border-color:#3a342b}
+}
+
+.boot-gate{display:none}
+.js .boot-gate{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#faf8f5;color:#17140f}
+.boot-fan{width:96px;height:96px}
+.boot-blades{transform-origin:230px 230px;animation:boot-spin 2.6s linear infinite}
+.boot-fan path{fill:none;stroke:#3a342b;stroke-width:44;stroke-linecap:round;stroke-linejoin:round}
+.boot-hint{font:15px/1.6 Georgia,'Songti SC',serif;letter-spacing:.16em;color:#4a4438;margin:0}
+.boot-hint span{color:#9c1f16;font-weight:700}
+.boot-dots::after{content:'';animation:boot-dots 1.4s steps(4) infinite}
+@keyframes boot-spin{to{transform:rotate(360deg)}}
+@keyframes boot-dots{0%{content:''}25%{content:'·'}50%{content:'··'}75%{content:'···'}}
+@media (prefers-color-scheme:dark){
+.js .boot-gate{background:#17150f;color:#f2ede2}
+.boot-fan path{stroke:#cfc7b8}
+.boot-hint{color:#cfc7b8}
+.boot-hint span{color:#e0603f}
+}
+@media (prefers-reduced-motion:reduce){.boot-blades{animation:none}.boot-dots::after{content:'···';animation:none}}</style>
+</head>
+  <body>
+    <div id="app"><div class="boot-gate" role="status" aria-live="polite" aria-label="正在展卷">
+<svg class="boot-fan" viewBox="0 0 460 460" aria-hidden="true"><g class="boot-blades">
+<g transform="rotate(-90 230 230)"><path d="M230 230 L230 100"/><path d="M230 100 L305 78"/><path d="M230 130 L280 118"/></g>
+<g transform="rotate(30 230 230)"><path d="M230 230 L230 100"/><path d="M230 100 L305 78"/><path d="M230 130 L280 118"/></g>
+<g transform="rotate(150 230 230)"><path d="M230 230 L230 100"/><path d="M230 100 L305 78"/><path d="M230 130 L280 118"/></g>
+</g></svg>
+<p class="boot-hint"><span>正</span>在展卷<span class="boot-dots"></span></p>
+</div><div class="prerender" data-prerender><nav class="nav"><a class="brand" href="/ja">江涛の个人小站</a><a href="/ja/">一面</a><a href="/ja/blog/">記事</a><a href="/ja/projects/">制作物</a><a href="/ja/lab/">ラボ</a><a href="/ja/welfare/">福利</a><a href="/ja/about/">について</a></nav><main>
+<article>
+<h1>4つのAI CLI、1つの端末：2813行のshellで作った編成</h1>
+<div class="meta"><span>郑江涛</span> · <time datetime="2026-12-11">2026-12-11</time> · 5 分 · zjt / shell / 多 Agent</div>
+<p class="deck">4つのAI CLIを1つの端末に入れると、レイアウト・状態・書き込み権のどれかが先に壊れる。2813行のshellで、NASとノートPCをまたいでまとめた。フレームワークも常駐プロセスも使っていない。</p>
+<p class="meta">この記事は現在中国語のみです。</p>
+<p>有一次我在 NAS 上开了四个窗口：Claude Code、Codex、opencode、pi。四个都在干活，我不知道它们各自在动哪个目录。</p>
+<p>等我发现的时候，两个 agent 已经先后改过同一批文件。冲突一直留到 code review。</p>
+<p>那天之后，我把手写的 tmux 布局脚本收拾了一遍，慢慢长成现在这套东西。它叫 zjt，代码在 GitHub 上，两分钟能装完。</p>
+<p>下面讲的是它为什么长成这样。</p>
+<h2>一、窗口是最先坏掉的东西</h2>
+<p>每个 AI 都要独占一个终端窗口。手写布局也能跑，但很脆：换台机器要重写，重启之后顺序全乱，加一个工具又要改一遍脚本。</p>
+<p>比布局更难的是信息。四个窗口同时开着，谁接了哪个任务、谁已经跑完、谁卡在等确认，只能靠脑子记。</p>
+<p>我把这两件事拆开：布局归配置，状态归文件。</p>
+<h2>二、它只做三件事</h2>
+<p>它不调度模型，不代理请求，不做界面。对象是你已经装好的那些 CLI。</p>
+<table>
+<thead>
+<tr>
+<th>能力</th>
+<th>做法</th>
+<th>缺东西时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>布局</td>
+<td>窗口、目录、启动命令写进 <code>layout.conf</code>，一条命令起来</td>
+<td>没有 tmux 用 screen，再没有就 headless</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>任务、回执、阻塞写进纯文本，两台机器共用一个 git 事件仓</td>
+<td>没有 git 就只在本机</td>
+</tr>
+<tr>
+<td>写路权</td>
+<td>按 scope 取租约，先到先得，粒度到仓库、页面、表格</td>
+<td>不取也能干活，只是没人拦</td>
+</tr>
+</tbody>
+</table>
+<p>路权的 scope 是普通字符串，比如 <code>repo:zjt</code>、<code>page:docs</code>。取的时候要带一句原因，释放可以显式做，也可以等它过期。</p>
+<blockquote>
+<p>路权是建议性的。它不阻止任何人写文件，只是把冲突从「事后发现」挪到「开工那一刻」；真正的兜底还是 worktree 和文件权限。</p>
+</blockquote>
+<h2>三、两台机器是怎么接的</h2>
+<p>同时用 NAS 和笔记本的人，缺的不是同步盘，而是「昨天干到哪」这件事。</p>
+<pre><code>   家里的 NAS                     笔记本
+   ┌──────────┐   ssh rpc       ┌──────────┐
+   │ zjt peer │ ──────────────▶ │ zjt peer │
+   └────┬─────┘                 └────┬─────┘
+        └───────────┬────────────────┘
+                    ▼
+            ┌───────────────┐
+            │   git 事件仓   │  任务 / 回执 / 阻塞
+            └───────────────┘
+</code></pre>
+<p>事件仓就是一个普通 git 仓库，里面只有文本。写一条事件是追加一行，两台机器各推各的，冲突窗口很小；真要冲突，git 会告诉你。</p>
+<p>远端调用走 <code>ssh</code>，不需要额外端口，也不需要常驻服务。离开内网就换 Tailscale，命令不用改。</p>
+<h2>四、为什么是 shell</h2>
+<p>我试过用 Go 重写一部分，几天后放弃：NAS 上要装工具链、要编译、要升级，比脚本麻烦得多。</p>
+<p>shell 的坏处是难写。好处是不挑机器：老 NAS、笔记本、树莓派，拷过去就能跑。</p>
+<p>硬上限写在文档里：bash 3.2 加 coreutils。没有守护进程，没有数据库，没有账号。缺 tmux 少布局，缺 git 少跨机，缺 python 少一个摘要子命令——功能降级，入口不挂。</p>
+<p>启动实测 <code>zjt --version</code> 在十毫秒级，一天开几十次没有负担。</p>
+<h2>五、Windows 不建议原生折腾</h2>
+<p>路径、换行、ssh 密钥，三样都要单独处理。要跑就进 WSL2，文档里有一步步的步骤和踩过的坑。</p>
+<p>Release 里那个 <code>zjt-serve-windows-amd64.exe</code> 是只读网页视图，能在 Windows 上读一个同步好的仓库，不能替代 CLI。这一点我特意写进了每个版本的发布说明，免得被当成「Windows 支持了」。</p>
+<h2>六、不适合谁</h2>
+<p>想要拖拽编排、模型路由、可视化面板的，这类工具已经很多，不必用这个。</p>
+<p>它解决的是另一种问题：你手上已经有几个顺手的 CLI，只想让它们别互相踩。</p>
+<h2>装一下</h2>
+<pre><code>git clone https://github.com/ataola/zjt.git ~/work/zjt
+~/work/zjt/scripts/install.sh
+zjt init --name demo &amp;&amp; zjt doctor
+</code></pre>
+<p>不装也能看效果：<code>zjt serve --demo</code> 会起一个只读页面，样例数据都是假的。</p>
+<p>要是你也在几个窗口之间来回切，先跑一次 <code>doctor</code>，看它开了哪些能力。</p>
+
+</article>
+
+<p><a href="/ja/blog/">記事一覧へ</a></p>
+</main><footer class="foot">© 2019–2026 郑江涛 · <a href="/about/">关于</a> · <a href="/rss.xml">RSS</a></footer></div></div>
+  </body>
+</html>

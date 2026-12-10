@@ -5,7 +5,14 @@
     <link>https://zhengjiangtao.cn/</link>
     <description>自建服务、代理与媒体栈的长期记录。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 05 Dec 2026 04:54:35 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 16:29:00 GMT</lastBuildDate>
+    <item>
+      <title>四个 AI 共用一个终端：2813 行 shell 做的编排</title>
+      <link>https://zhengjiangtao.cn/blog/2026-12-11-zjt-four-ai-one-terminal/</link>
+      <guid>https://zhengjiangtao.cn/blog/2026-12-11-zjt-four-ai-one-terminal/</guid>
+      <pubDate>Fri, 11 Dec 2026 01:00:00 GMT</pubDate>
+      <description>四个 AI CLI 挤在一个终端里，布局、状态、写路权都会先坏掉。我用 2813 行 shell 把它们收在一处，NAS 和笔记本之间接力，不装框架也不用守护进程。</description>
+    </item>
     <item>
       <title>让模型可以随时被换掉</title>
       <link>https://zhengjiangtao.cn/blog/2026-11-06-model-abstraction/</link>
